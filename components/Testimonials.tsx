@@ -7,13 +7,7 @@ export function Testimonials() {
   return (
     <section className="py-20 md:py-28 px-5">
       <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
+        <div className="text-center mb-12" data-fade>
           <p className="text-gold text-[10px] tracking-[0.38em] uppercase font-semibold mb-3">
             Testimoni
           </p>
@@ -21,16 +15,13 @@ export function Testimonials() {
             Kata Mereka yang{" "}
             <span style={{ color: "#D4A843" }}>Sudah Coba</span>
           </h2>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {TESTIMONIALS.map((t, i) => (
+          {TESTIMONIALS.map((t) => (
             <motion.div
               key={t.id}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.11 }}
+              data-card
               whileHover={{
                 y: -5,
                 transition: { type: "spring", stiffness: 300, damping: 20 },

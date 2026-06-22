@@ -8,19 +8,10 @@ export function WhyUs() {
     <section
       id="kenapa"
       className="py-20 md:py-28 px-5"
-      style={{
-        background:
-          "linear-gradient(180deg, #111010 0%, #16100E 50%, #111010 100%)",
-      }}
+      style={{ background: "linear-gradient(180deg, #111010 0%, #16100E 50%, #111010 100%)" }}
     >
       <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
+        <div className="text-center mb-12" data-fade>
           <p className="text-gold text-[10px] tracking-[0.38em] uppercase font-semibold mb-3">
             Kenapa Pilih Kami
           </p>
@@ -30,16 +21,13 @@ export function WhyUs() {
           <p className="text-muted text-sm max-w-md mx-auto">
             Bukan sekadar dimsum — pengalaman makan yang aman, enak, dan memuaskan untuk seluruh keluarga.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {WHY_US.map((item, i) => (
+          {WHY_US.map((item) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
+              data-card
               whileHover={{
                 scale: 1.02,
                 transition: { type: "spring", stiffness: 320, damping: 22 },

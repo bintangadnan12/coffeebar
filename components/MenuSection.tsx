@@ -1,21 +1,17 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { FOOD_MENU, DRINK_MENU, formatIDR, WA_BASE } from "@/lib/data";
 
 function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: React.ReactNode; sub?: string }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.55 }}
-      className="text-center mb-10"
-    >
+    <div className="text-center mb-10" data-fade>
       <p className="text-gold text-[10px] tracking-[0.38em] uppercase font-semibold mb-2">{eyebrow}</p>
       <h2 className="text-3xl md:text-4xl font-extrabold text-ink mb-3">{title}</h2>
       {sub && <p className="text-muted text-sm max-w-sm mx-auto">{sub}</p>}
-    </motion.div>
+    </div>
   );
 }
 
@@ -29,7 +25,7 @@ function BadgeChip({ badge }: { badge: string }) {
 
   return (
     <span
-      className="absolute top-3 right-3 text-[9px] font-bold tracking-[0.15em] uppercase px-2.5 py-1 rounded-full"
+      className="absolute top-3 right-3 text-[9px] font-bold tracking-[0.15em] uppercase px-2.5 py-1 rounded-full z-10"
       style={{ background: style.bg, color: style.text }}
     >
       {badge}
@@ -37,48 +33,55 @@ function BadgeChip({ badge }: { badge: string }) {
   );
 }
 
-function FoodCard({
-  item,
-  delay,
-}: {
-  item: (typeof FOOD_MENU)[number];
-  delay: number;
-}) {
+function FoodCard({ item }: { item: (typeof FOOD_MENU)[number] }) {
+  const [imgError, setImgError] = useState(false);
   const waMsg = encodeURIComponent(`Halo Mas Adnan, saya mau pesan ${item.name}`);
   const waUrl = `${WA_BASE}${waMsg}`;
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.48, delay }}
+      data-card
       whileHover={{
-        y: -5,
+        y: -6,
         transition: { type: "spring", stiffness: 320, damping: 22 },
       }}
-      className="glass rounded-2xl overflow-hidden flex flex-col group"
+      className="glass rounded-2xl overflow-hidden flex flex-col group cursor-default"
     >
-      {/* Card top — emoji on gradient */}
+      {/* Card photo */}
       <div
-        className="relative h-32 flex items-center justify-center"
-        style={{ background: `linear-gradient(135deg, ${item.from} 0%, ${item.to} 100%)` }}
+        className="relative h-36 overflow-hidden"
+        style={{
+          background: imgError
+            ? `linear-gradient(135deg, ${item.gradFrom} 0%, ${item.gradTo} 100%)`
+            : undefined,
+        }}
       >
+        {!imgError ? (
+          <Image
+            src={item.photo}
+            alt={item.name}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center text-4xl">
+            {item.emoji}
+          </div>
+        )}
+        {/* Image overlay */}
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(to top, rgba(17,16,16,0.7) 0%, transparent 55%)" }}
+        />
         {/* Hover glow */}
         <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400"
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           style={{
-            background:
-              "radial-gradient(circle at 50% 50%, rgba(212,168,67,0.07) 0%, transparent 70%)",
+            background: "radial-gradient(circle at 50% 50%, rgba(212,168,67,0.1) 0%, transparent 70%)",
           }}
         />
-        <motion.span
-          whileHover={{ scale: 1.15, rotate: 6 }}
-          transition={{ type: "spring", stiffness: 350 }}
-          className="text-5xl select-none"
-        >
-          {item.emoji}
-        </motion.span>
         {item.badge && <BadgeChip badge={item.badge} />}
       </div>
 
@@ -105,22 +108,13 @@ function FoodCard({
   );
 }
 
-function DrinkCard({
-  item,
-  delay,
-}: {
-  item: (typeof DRINK_MENU)[number];
-  delay: number;
-}) {
+function DrinkCard({ item }: { item: (typeof DRINK_MENU)[number] }) {
   const waMsg = encodeURIComponent(`Halo Mas Adnan, saya mau pesan ${item.name}`);
   const waUrl = `${WA_BASE}${waMsg}`;
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.44, delay }}
+      data-card
       whileHover={{
         y: -3,
         transition: { type: "spring", stiffness: 320, damping: 22 },
@@ -157,32 +151,24 @@ export function MenuSection() {
         {/* Food */}
         <SectionHead
           eyebrow="Menu Makanan"
-          title={
-            <>
-              Menu Andalan <span style={{ color: "#D4A843" }}>Kami</span>
-            </>
-          }
+          title={<>Menu Andalan <span style={{ color: "#D4A843" }}>Kami</span></>}
           sub="Semua dibuat fresh, dikukus saat kamu pesan. Kualitas nyata, harga bersahabat."
         />
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-20">
-          {FOOD_MENU.map((item, i) => (
-            <FoodCard key={item.id} item={item} delay={i * 0.06} />
+          {FOOD_MENU.map((item) => (
+            <FoodCard key={item.id} item={item} />
           ))}
         </div>
 
         {/* Drinks */}
         <SectionHead
           eyebrow="Menu Minuman"
-          title={
-            <>
-              Minuman <span style={{ color: "#D4A843" }}>Segar</span>
-            </>
-          }
+          title={<>Minuman <span style={{ color: "#D4A843" }}>Segar</span></>}
           sub="Pelengkap sempurna untuk menikmati dimsum Anda."
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {DRINK_MENU.map((item, i) => (
-            <DrinkCard key={item.id} item={item} delay={i * 0.07} />
+          {DRINK_MENU.map((item) => (
+            <DrinkCard key={item.id} item={item} />
           ))}
         </div>
       </div>

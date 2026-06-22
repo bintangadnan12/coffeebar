@@ -1,3 +1,4 @@
+import { AnimationsProvider } from "@/components/AnimationsProvider";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Nav } from "@/components/Nav";
@@ -11,7 +12,7 @@ import { FloatingWA } from "@/components/FloatingWA";
 
 export default function Home() {
   return (
-    <>
+    <AnimationsProvider>
       <LoadingScreen />
       <ScrollProgress />
       <Nav />
@@ -24,6 +25,6 @@ export default function Home() {
         <Footer />
       </main>
       <FloatingWA />
-    </>
+    </AnimationsProvider>
   );
 }
