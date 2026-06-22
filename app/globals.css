@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-crimson: #C13333;
+  --color-crimson-dark: #8B1C1C;
+  --color-crimson-light: #E04444;
+  --color-gold: #D4A843;
+  --color-gold-light: #EFC050;
+  --color-gold-dim: #9A7830;
+
+  /* Surfaces */
+  --color-bg: #111010;
+  --color-surface: #1C1918;
+  --color-surface-hi: #252220;
+
+  /* Text */
+  --color-ink: #F2EDE4;
+  --color-muted: #8A7D6E;
+  --color-faint: #4A4240;
+
+  /* Typography */
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+/* ── Base ─────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #111010;
+  color: #F2EDE4;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #111010; }
+::-webkit-scrollbar-thumb { background: #C13333; border-radius: 999px; }
+
+/* ── Glassmorphism ────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-gold {
+  background: rgba(212, 168, 67, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 168, 67, 0.18);
+}
+
+.glass-crimson {
+  background: rgba(193, 51, 51, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(193, 51, 51, 0.18);
+}
+
+/* ── Steam animation (hero signature) ────────── */
+@keyframes steam-rise {
+  0%   { opacity: 0; transform: translateY(0px) scaleX(1) skewX(0deg); }
+  15%  { opacity: 0.55; }
+  80%  { opacity: 0.2; transform: translateY(-70px) scaleX(0.5) skewX(-4deg); }
+  100% { opacity: 0; transform: translateY(-90px) scaleX(0.3) skewX(-6deg); }
+}
+
+.steam-wisp {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(4px);
+  animation: steam-rise linear infinite;
+  pointer-events: none;
+}
+
+/* ── Floating WA pulse ────────────────────────── */
+@keyframes wa-pulse {
+  0%   { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.wa-pulse {
+  animation: wa-pulse 2.2s ease-out infinite;
+}
+
+/* ── Focus visible ────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #D4A843;
+  outline-offset: 3px;
+}
+
+/* ── Reduced motion ───────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
