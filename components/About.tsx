@@ -10,9 +10,9 @@ import { HERO_PHOTOS } from "@/lib/data";
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  { val: 3, suffix: "+", label: "Tahun Pengalaman" },
-  { val: 8, suffix: "+", label: "Varian Menu" },
-  { val: 500, suffix: "+", label: "Pelanggan Puas" },
+  { val: 5, suffix: "+", label: "Menu Kopi Spesial" },
+  { val: 4, suffix: "", label: "Varian Cheesecake" },
+  { val: 1000, suffix: "+", label: "Cangkir Diseduh" },
 ];
 
 function CountUp({ to, suffix }: { to: number; suffix: string }) {
@@ -52,7 +52,7 @@ export function About() {
       <div className="max-w-5xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
 
-          {/* ── Photo mosaic ─────────────────────── */}
+          {/* Photo mosaic */}
           <motion.div
             initial={{ opacity: 0, x: -28 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -60,9 +60,10 @@ export function About() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="relative"
           >
-            {/* Main large photo */}
-            <div className="relative aspect-[4/5] max-w-[360px] mx-auto rounded-3xl overflow-hidden"
-              style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
+            <div
+              className="relative aspect-[4/5] max-w-[360px] mx-auto rounded-3xl overflow-hidden"
+              style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+            >
               <Image
                 src={HERO_PHOTOS[0].src}
                 alt={HERO_PHOTOS[0].alt}
@@ -70,14 +71,12 @@ export function About() {
                 className="object-cover"
                 sizes="(max-width: 768px) 80vw, 360px"
               />
-              {/* Warm gradient overlay */}
               <div
                 className="absolute inset-0"
-                style={{ background: "linear-gradient(to top, rgba(17,16,16,0.55) 0%, transparent 50%)" }}
+                style={{ background: "linear-gradient(to top, rgba(8,15,8,0.55) 0%, transparent 50%)" }}
               />
             </div>
 
-            {/* Floating second photo — bottom-right */}
             <motion.div
               initial={{ opacity: 0, scale: 0.85, y: 16 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
@@ -95,7 +94,6 @@ export function About() {
               />
             </motion.div>
 
-            {/* Floating third photo — top-right */}
             <motion.div
               initial={{ opacity: 0, scale: 0.85, y: -12 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
@@ -113,7 +111,7 @@ export function About() {
               />
             </motion.div>
 
-            {/* 4.9★ badge */}
+            {/* Rating badge */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -121,12 +119,12 @@ export function About() {
               transition={{ delay: 0.55, duration: 0.5 }}
               className="absolute -bottom-3 left-0 md:-left-6 glass-gold rounded-2xl px-5 py-4 text-center z-10"
             >
-              <div className="text-gold font-extrabold text-2xl">4.9 ★</div>
-              <div className="text-muted text-xs mt-0.5">Rating Pelanggan</div>
+              <div className="text-gold font-extrabold text-2xl">5.0 ★</div>
+              <div className="text-muted text-xs mt-0.5">Rating Google Maps</div>
             </motion.div>
           </motion.div>
 
-          {/* ── Text ─────────────────────────────── */}
+          {/* Text */}
           <motion.div
             initial={{ opacity: 0, x: 28 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -137,24 +135,23 @@ export function About() {
               Tentang Kami
             </p>
             <h2 className="text-3xl md:text-4xl font-extrabold text-ink leading-tight mb-5" data-fade>
-              Dari Dapur Kecil,
+              Bukan Sekadar Kopi,
               <br />
-              <span style={{ color: "#D4A843" }}>Rasa yang Berbicara</span>
+              <span style={{ color: "#D4A843" }}>Ini Sebuah Pengalaman</span>
             </h2>
             <div className="space-y-3 text-muted text-sm leading-relaxed" data-fade>
               <p>
-                Dimsum Mas Adnan lahir dari kecintaan mendalam terhadap cita rasa dimsum autentik — yang terasa homemade, bukan produksi massal.
+                CoffeeBar lahir dari satu keyakinan sederhana: secangkir kopi yang benar mampu mengubah hari yang biasa menjadi luar biasa.
               </p>
               <p>
-                Setiap dimsum dibuat langsung oleh Mas Adnan dengan bahan segar yang dibeli setiap pagi dari pasar. Tidak ada bahan yang disimpan lebih dari satu hari.
+                Kami menggunakan biji kopi single origin pilihan, diseduh oleh barista berpengalaman yang mencintai setiap detail — dari suhu air hingga latte art di permukaan cangkir Anda.
               </p>
               <p>
-                Dari dapur penuh cinta ini, kami melayani ratusan pelanggan dengan satu janji:{" "}
-                <strong className="text-ink font-semibold">kukus fresh, rasa juara, harga bersahabat.</strong>
+                Hadir di Jl. Raya Panyadap No. 83, Majalaya, Kab. Bandung — tempat yang hangat untuk bekerja, bersantai, dan menikmati hidup lebih pelan.{" "}
+                <strong className="text-ink font-semibold">Kopi terbaik, harga paling bersahabat.</strong>
               </p>
             </div>
 
-            {/* Stats with counter animation */}
             <div className="flex gap-8 mt-8 pt-6 border-t border-white/[0.08]">
               {STATS.map((s) => (
                 <div key={s.label}>

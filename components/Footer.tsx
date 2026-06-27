@@ -1,18 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { WA_LINK } from "@/lib/data";
+import { WA_LINK, SHOPEEFOOD_LINK, GOFOOD_LINK, INSTAGRAM_URL, INSTAGRAM_HANDLE } from "@/lib/data";
 
 const INFO = [
   {
     icon: "🕐",
     title: "Jam Operasional",
-    lines: ["Senin – Sabtu: 07.00 – 21.00", "Minggu: 08.00 – 18.00 WIB"],
+    lines: ["Senin – Sabtu: 07.00 – 22.00", "Minggu: 08.00 – 21.00 WIB"],
   },
   {
     icon: "📍",
     title: "Lokasi",
-    lines: ["Jl. [Nama Jalan] No. XX", "Kel. [Nama Kelurahan], Kota [Nama]"],
+    lines: ["Jl. Raya Panyadap No. 83", "Majalaya, Kab. Bandung"],
   },
   {
     icon: "📲",
@@ -23,18 +23,11 @@ const INFO = [
 
 export function Footer() {
   return (
-    <footer
-      id="kontak"
-      className="relative overflow-hidden"
-      style={{ background: "#0A0907" }}
-    >
-      {/* Red ambient glow */}
+    <footer id="kontak" className="relative overflow-hidden" style={{ background: "#050A05" }}>
+      {/* Green ambient glow */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 50% at 50% 100%, rgba(193,51,51,0.18) 0%, transparent 70%)",
-        }}
+        style={{ background: "radial-gradient(ellipse 70% 50% at 50% 100%, rgba(45,106,45,0.18) 0%, transparent 70%)" }}
       />
 
       <div className="relative z-10 max-w-5xl mx-auto px-5 py-16 md:py-20">
@@ -46,30 +39,53 @@ export function Footer() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <span className="text-6xl md:text-7xl block mb-5">🥟</span>
+          <span className="text-6xl md:text-7xl block mb-5">☕</span>
           <h2 className="text-3xl md:text-5xl font-extrabold text-ink mb-4 leading-tight">
-            Lapar? Mau Dimsum?
+            Hari Ini Belum Ngopi?
             <br />
-            <span style={{ color: "#D4A843" }}>Chat Mas Adnan Sekarang!</span>
+            <span style={{ color: "#D4A843" }}>Kami Siap Melayani Anda!</span>
           </h2>
           <p className="text-muted text-sm mb-8 max-w-sm mx-auto">
-            Pesan langsung via WhatsApp. Respon cepat, dimsum segera kukus untuk Anda.
+            Datang langsung atau order online — kopi terbaik selalu siap untuk Anda.
           </p>
-          <motion.a
-            href={WA_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-3 text-white font-bold px-10 py-5 rounded-full text-base"
-            style={{
-              background: "linear-gradient(135deg, #25D366 0%, #128C7E 100%)",
-              boxShadow: "0 0 44px rgba(37,211,102,0.32)",
-            }}
-          >
-            <span className="text-2xl">💬</span>
-            Chat &amp; Pesan Sekarang
-          </motion.a>
+
+          {/* CTA buttons */}
+          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+            <motion.a
+              href={WA_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center justify-center gap-3 text-white font-bold px-8 py-4 rounded-full text-sm"
+              style={{ background: "linear-gradient(135deg, #25D366 0%, #128C7E 100%)", boxShadow: "0 0 44px rgba(37,211,102,0.28)" }}
+            >
+              <span className="text-xl">💬</span>
+              Chat via WhatsApp
+            </motion.a>
+            <motion.a
+              href={SHOPEEFOOD_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center justify-center gap-2 font-bold px-8 py-4 rounded-full text-sm"
+              style={{ background: "rgba(238,77,45,0.15)", border: "1px solid rgba(238,77,45,0.3)", color: "#EE4D2D" }}
+            >
+              🛒 ShopeeFood
+            </motion.a>
+            <motion.a
+              href={GOFOOD_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center justify-center gap-2 font-bold px-8 py-4 rounded-full text-sm"
+              style={{ background: "rgba(0,170,19,0.12)", border: "1px solid rgba(0,170,19,0.25)", color: "#00AA13" }}
+            >
+              🏍️ GoFood
+            </motion.a>
+          </div>
         </motion.div>
 
         {/* Info cards */}
@@ -86,19 +102,30 @@ export function Footer() {
               <span className="text-2xl block mb-2">{info.icon}</span>
               <div className="font-semibold text-ink text-sm mb-2">{info.title}</div>
               {info.lines.map((line) => (
-                <div key={line} className="text-muted text-xs leading-relaxed">
-                  {line}
-                </div>
+                <div key={line} className="text-muted text-xs leading-relaxed">{line}</div>
               ))}
             </motion.div>
           ))}
         </div>
 
+        {/* Social */}
+        <div className="text-center mb-8">
+          <p className="text-muted text-xs mb-3">Ikuti kami di Instagram untuk promo terbaru</p>
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 glass-gold px-5 py-2.5 rounded-full text-sm font-semibold text-gold hover:text-gold-light transition-colors"
+          >
+            📸 {INSTAGRAM_HANDLE}
+          </a>
+        </div>
+
         {/* Bottom bar */}
         <div className="border-t border-white/8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-muted">
-          <div>© {new Date().getFullYear()} Dimsum Mas Adnan. All rights reserved.</div>
+          <div>© {new Date().getFullYear()} CoffeeBar. All rights reserved.</div>
           <div className="font-semibold italic" style={{ color: "rgba(212,168,67,0.55)" }}>
-            Kukus Fresh, Rasa Juara 🥟
+            Specialty Coffee · Majalaya, Bandung ☕
           </div>
         </div>
       </div>

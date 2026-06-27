@@ -7,11 +7,11 @@ export function LoadingScreen() {
   const [show, setShow] = useState(true);
 
   useEffect(() => {
-    if (sessionStorage.getItem("dimsum_loaded")) {
+    if (sessionStorage.getItem("coffeebar_loaded")) {
       setShow(false);
       return;
     }
-    sessionStorage.setItem("dimsum_loaded", "1");
+    sessionStorage.setItem("coffeebar_loaded", "1");
     const t = setTimeout(() => setShow(false), 2400);
     return () => clearTimeout(t);
   }, []);
@@ -37,13 +37,13 @@ export function LoadingScreen() {
             animate={{ rotate: 360 }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "linear" }}
           />
-          {/* Inner crimson ring */}
+          {/* Inner green ring */}
           <motion.div
             className="absolute w-20 h-20 rounded-full"
             style={{
-              border: "1px solid rgba(193,51,51,0.12)",
-              borderBottomColor: "#C13333",
-              borderLeftColor: "#C13333",
+              border: "1px solid rgba(45,106,45,0.12)",
+              borderBottomColor: "#2D6A2D",
+              borderLeftColor: "#2D6A2D",
             }}
             animate={{ rotate: -360 }}
             transition={{ duration: 2.2, repeat: Infinity, ease: "linear" }}
@@ -61,7 +61,7 @@ export function LoadingScreen() {
               animate={{ y: [0, -5, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             >
-              🥟
+              ☕
             </motion.span>
             <motion.span
               initial={{ opacity: 0 }}
@@ -69,7 +69,7 @@ export function LoadingScreen() {
               transition={{ delay: 0.6, duration: 0.4 }}
               className="text-[10px] tracking-[0.35em] uppercase font-semibold text-gold"
             >
-              Mas Adnan
+              CoffeeBar
             </motion.span>
           </motion.div>
         </motion.div>
